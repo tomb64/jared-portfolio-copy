@@ -444,6 +444,31 @@
             footer { padding: 30px 24px; }
         }
     </style>
+    <!-- TRIAL: Times New Roman + polka dots. Delete this whole style block to undo. -->
+    <style id="trial-font-and-dots">
+        body, button { font-family: 'Times New Roman', Times, serif; }
+
+        body {
+            background-color: #fff;
+            background-image:
+                radial-gradient(circle, #000 5px, transparent 5.5px),
+                radial-gradient(circle, #000 5px, transparent 5.5px);
+            background-size: 56px 56px;
+            background-position: 0 0, 28px 28px;
+        }
+
+        /* Let the dots show through the sections */
+        .index-map, .chapter, .chapter:nth-child(even), footer { background: transparent; }
+
+        /* Keep words readable on plain white panels */
+        nav { background: rgba(255, 255, 255, 0.95); }
+        .hero__copy, .chapter__rail { background: #fff; padding: 24px; border-radius: 4px; }
+        .stage-card span { background: #fff; padding: 12px; }
+        .button--ghost { background: #fff; }
+        .mobile-contents-label, footer p { display: table; background: #fff; padding: 6px 12px; }
+        footer p { margin: 0 auto; }
+        @media (min-width: 769px) { .mobile-contents-label { display: none; } }
+    </style>
 </head>
 <body>
     <nav>
