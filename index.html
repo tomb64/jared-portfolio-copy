@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jared Boardman | Architecture Portfolio</title>
+    <link rel="icon" type="image/png" href="assets/jb-square.png" sizes="32x32">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --black: #111;
+            --white: #fff;
+            --gray: #666;
+            --light-gray: #f8f8f8;
+            --red: #e63946;
+            --red-dark: #c1121f;
+        }
+
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            padding: 20px 48px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .nav__inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand img {
+            height: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--red); }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--red);
+            transition: width 0.2s;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .header-cta {
+            padding: 8px 16px;
+            background: var(--black);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .header-cta:hover {
+            background: var(--red);
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 20px 24px; }
+            .nav-links { display: none; }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            padding: 140px 48px 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .hero__eyebrow {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--red);
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 500;
+            line-height: 1.3;
+            margin-bottom: 20px;
+            color: var(--black);
+        }
+
+        .hero h1 .desktop-hide,
+        .hero__lede .desktop-hide {
+            display: none;
+        }
+
+        .hero__lede {
+            font-size: 15px;
+            color: var(--gray);
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .hero__actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .button {
+            padding: 12px 24px;
+            font-size: 12px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .button--solid {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .button--solid:hover {
+            background: var(--red);
+        }
+
+        .button--ghost {
+            background: transparent;
+            color: var(--black);
+            border: 1px solid #ddd;
+        }
+
+        .button--ghost:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .hero__cover img {
+            width: 100%;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 120px 24px 60px;
+            }
+            .hero__cover { order: -1; margin-bottom: 40px; }
+            .hero__actions { flex-direction: column; }
+            .button { text-align: center; }
+        }
+
+        /* Project Index */
+        .index-map {
+            padding: 80px 48px;
+            background: var(--white);
+        }
+
+        .index-map__inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .index-map__canvas {
+            margin-bottom: 32px;
+        }
+
+        .index-map__canvas img {
+            width: 100%;
+            border-radius: 4px;
+        }
+
+        .index-map__links {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .index-map__links a {
+            padding: 12px 16px;
+            background: var(--white);
+            color: var(--black);
+            text-decoration: none;
+            font-size: 13px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.2s;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .index-map__links a:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .mobile-contents-label {
+            display: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--red);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .index-map { padding: 60px 24px; }
+            .index-map__canvas { display: none; }
+            .mobile-contents-label { display: block; }
+            .index-map__links { grid-template-columns: 1fr; }
+            .index-map__links a { width: 100%; }
+            .hero h1 .mobile-hide { display: none; }
+            .hero h1 .desktop-hide { display: inline; }
+            .hero__lede .mobile-hide { display: none; }
+            .hero__lede .desktop-hide { display: inline; }
+        }
+
+        /* Chapter Sections */
+        .chapter {
+            padding: 100px 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 60px;
+        }
+
+        .chapter:nth-child(even) {
+            background: var(--light-gray);
+        }
+
+        .chapter__rail {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .chapter__number {
+            font-size: 11px;
+            color: var(--red);
+            margin-bottom: 8px;
+        }
+
+        .chapter__rail h2 {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .chapter__place {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 4px;
+        }
+
+        .chapter__studio {
+            font-size: 12px;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .chapter__rail p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--gray);
+            margin-bottom: 16px;
+        }
+
+        .chapter__credit {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #ddd;
+        }
+
+        .chapter__stage {
+            display: grid;
+            gap: 16px;
+        }
+
+        .stage-card {
+            margin: 0;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .stage-card:hover {
+            opacity: 0.9;
+        }
+
+        .stage-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+
+        .stage-card span {
+            display: block;
+            padding: 12px 0;
+            font-size: 12px;
+            color: var(--gray);
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .stage-card:hover span {
+            color: var(--red);
+            border-bottom-color: var(--red);
+        }
+
+        .stage-card--hero {
+            grid-column: 1 / -1;
+        }
+
+        .stage-card--half {
+            grid-column: span 1;
+        }
+
+        @media (max-width: 968px) {
+            .chapter {
+                grid-template-columns: 1fr;
+                padding: 60px 24px;
+            }
+            .chapter__rail {
+                position: relative;
+                top: 0;
+                margin-bottom: 32px;
+            }
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .lightbox.active { display: flex; }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+
+        .lightbox__close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            background: var(--white);
+            color: var(--black);
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .lightbox__close:hover {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        .lightbox__caption {
+            position: absolute;
+            bottom: 20px;
+            left: 24px;
+            color: var(--white);
+            font-size: 13px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px;
+            border-top: 1px solid #eee;
+            background: var(--white);
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        @media (max-width: 768px) {
+            footer { padding: 30px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav__inner">
+            <a class="brand" href="#top"><img src="assets/logo.png" alt="Jared Boardman"></a>
+            <ul class="nav-links">
+                <li><a href="#gardens">Gardens</a></li>
+                <li><a href="#rosion">Rosion</a></li>
+                <li><a href="#werkplatz">WerkPlatz</a></li>
+                <li><a href="#automaton">Automaton</a></li>
+                <li><a href="#meditation">Meditation</a></li>
+            </ul>
+            <a class="header-cta" href="mailto:jar.boardman@gmail.com">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="top">
+        <div class="hero__copy">
+            <p class="hero__eyebrow">Architecture Portfolio</p>
+            <h1>Spatial Thinking <span class="mobile-hide">Through<br>Drawing + Material</span><span class="desktop-hide"><br>Through Drawing<br>+ Material</span></h1>
+            <p class="hero__lede">Architecture work by Jared Boardman built around <span class="mobile-hide">site<br>forces</span><span class="desktop-hide">site forces</span>, hand process, and full-scale&nbsp;experimentation.</p>
+            <div class="hero__actions">
+                <a class="button button--solid" href="#gardens">Enter Portfolio</a>
+                <a class="button button--ghost" href="#index-map">Project Index</a>
+            </div>
+        </div>
+        <div class="hero__cover">
+            <img src="assets/cover.webp" alt="Jared Boardman Architecture Portfolio">
+        </div>
+    </section>
+
+    <section class="index-map" id="index-map">
+        <div class="index-map__inner">
+            <p class="mobile-contents-label">Contents</p>
+            <div class="index-map__canvas">
+                <img src="assets/contents.webp" alt="Portfolio contents">
+            </div>
+            <div class="index-map__links">
+                <a href="#gardens">01 — Gardens / Nolita, NYC</a>
+                <a href="#rosion">02 — Rosion / Charleston</a>
+                <a href="#werkplatz">03 — WerkPlatz / Gainesville</a>
+                <a href="#automaton">04 — Automaton / Amelia Island</a>
+                <a href="#meditation">05 — Meditation / Sketchbook</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="chapter" id="gardens">
+        <aside class="chapter__rail">
+            <p class="chapter__number">01</p>
+            <h2>Gardens</h2>
+            <p class="chapter__place">Nolita, New York City</p>
+            <p class="chapter__studio">Professor Montoya, D6, 2025</p>
+            <p>A community-first proposal developed from Manhattan borough research. The project expands green infrastructure and reframes urban housing through light, planting systems, and public&nbsp;space.</p>
+            <p>The Connection and The Gateway test expression, social exchange, and environmental growth as one architectural&nbsp;system.</p>
+            <p class="chapter__credit">In collaboration with Breck Crane</p>
+        </aside>
+        <div class="chapter__stage">
+            <figure class="stage-card stage-card--hero" onclick="openLightbox('assets/gardens-intro.webp', 'Gardens Overview')">
+                <img src="assets/gardens-intro.webp" alt="Gardens overview">
+                <span>Gardens Overview</span>
+            </figure>
+            <figure class="stage-card stage-card--half" onclick="openLightbox('assets/gardens-connection.webp', 'The Connection')">
+                <img src="assets/gardens-connection.webp" alt="The Connection">
+                <span>The Connection</span>
+            </figure>
+            <figure class="stage-card stage-card--half" onclick="openLightbox('assets/gardens-gateway.webp', 'The Gateway')">
+                <img src="assets/gardens-gateway.webp" alt="The Gateway">
+                <span>The Gateway</span>
+            </figure>
+            <figure class="stage-card stage-card--hero" onclick="openLightbox('assets/gardens-process.webp', 'Process Archive')">
+                <img src="assets/gardens-process.webp" alt="Process Archive">
+                <span>Process Archive</span>
+            </figure>
+        </div>
+    </section>
+
+    <section class="chapter" id="rosion">
+        <aside class="chapter__rail">
+            <p class="chapter__number">02</p>
+            <h2>Rosion</h2>
+            <p class="chapter__place">Charleston, South Carolina</p>
+            <p class="chapter__studio">Professor Maze, D5, 2024</p>
+            <p>Rosion is a music school shaped by Charleston's rivers and shifting edge conditions. A central path acts as the project's organizing force, guiding users from street to&nbsp;courtyard.</p>
+            <p>Program includes concert hall, workshop, practice spaces, reading rooms, and mixed-use collaboration&nbsp;zones.</p>
+        </aside>
+        <div class="chapter__stage">
+            <figure class="stage-card stage-card--hero" onclick="openLightbox('assets/rosion-intro.webp', 'Rosion Overview')">
+                <img src="assets/rosion-intro.webp" alt="Rosion overview">
+                <span>Rosion Overview</span>
+            </figure>
+            <figure class="stage-card stage-card--half" onclick="openLightbox('assets/rosion-plans.webp', 'Plan Studies')">
+                <img src="assets/rosion-plans.webp" alt="Plan Studies">
+                <span>Plan Studies</span>
+            </figure>
+            <figure class="stage-card stage-card--half" onclick="openLightbox('assets/rosion-facade.webp', 'Facade Strategy')">
+                <img src="assets/rosion-facade.webp" alt="Facade Strategy">
+                <span>Facade Strategy</span>
+            </figure>
+        </div>
+    </section>
+
+    <section class="chapter" id="werkplatz">
+        <aside class="chapter__rail">
+            <p class="chapter__number">03</p>
+            <h2>WerkPlatz</h2>
+            <p class="chapter__place">Gainesville, Florida</p>
+            <p class="chapter__studio">Professor Maze, D5, 2024</p>
+            <p>WerkPlatz frames making as civic culture. The ground level curates public exhibition while the upper level supports fabrication, archive, and&nbsp;learning.</p>
+            <p>The design choreographs transitions between high-energy workshop zones and restorative unconditioned&nbsp;thresholds.</p>
+        </aside>
+        <div class="chapter__stage">
+            <figure class="stage-card stage-card--hero" onclick="openLightbox('assets/werkplatz-intro.webp', 'WerkPlatz Overview')">
+                <img src="assets/werkplatz-intro.webp" alt="WerkPlatz overview">
+                <span>WerkPlatz Overview</span>
+            </figure>
+            <figure class="stage-card stage-card--hero" onclick="openLightbox('assets/werkplatz-drawings.webp', 'Drawing Set')">
+                <img src="assets/werkplatz-drawings.webp" alt="Drawing Set">
+                <span>Drawing Set</span>
+            </figure>
+            <figure class="stage-card stage-card--hero" onclick="openLightbox('assets/werkplatz-process.webp', 'Process + Section Logic')">
+                <img src="assets/werkplatz-process.webp" alt="Process + Section Logic">
+                <span>Process + Section Logic</span>
+            </figure>
+        </div>
+    </section>
+
+    <section class="chapter" id="automaton">
+        <aside class="chapter__rail">
+            <p class="chapter__number">04</p>
+            <h2>Automaton</h2>
+            <p class="chapter__place">Amelia Island, Florida</p>
+            <p class="chapter__studio">Professor Cronin, D7, 2025</p>
+            <p>Physical research into textile architecture through iterative prototyping and full-scale deployment. The structure behaves like a responsive body in wind-heavy coastal&nbsp;conditions.</p>
+            <p>PVC armature and light membrane system were tested through mapping, build sequencing, and field&nbsp;documentation.</p>
+            <p class="chapter__credit">In collaboration with Ahmik Paul, Chris Muratti, and Jackson Rowden</p>
+        </aside>
+        <div class="chapter__stage">
+            <figure class="stage-card stage-card--hero" onclick="openLightbox('assets/automaton-intro.webp', 'Automaton Overview')">
+                <img src="assets/automaton-intro.webp" alt="Automaton overview">
+                <span>Automaton Overview</span>
+            </figure>
+            <figure class="stage-card stage-card--hero" onclick="openLightbox('assets/automaton-map.webp', 'Scale + Mapping')">
+                <img src="assets/automaton-map.webp" alt="Scale + Mapping">
+                <span>Scale + Mapping</span>
+            </figure>
+            <figure class="stage-card stage-card--half" onclick="openLightbox('assets/automaton-build.webp', 'Build Sequence')">
+                <img src="assets/automaton-build.webp" alt="Build Sequence">
+                <span>Build Sequence</span>
+            </figure>
+            <figure class="stage-card stage-card--half" onclick="openLightbox('assets/automaton-field-1.webp', 'Field Deployment I')">
+                <img src="assets/automaton-field-1.webp" alt="Field Deployment I">
+                <span>Field Deployment I</span>
+            </figure>
+            <figure class="stage-card stage-card--hero" onclick="openLightbox('assets/automaton-field-2.webp', 'Field Deployment II')">
+                <img src="assets/automaton-field-2.webp" alt="Field Deployment II">
+                <span>Field Deployment II</span>
+            </figure>
+        </div>
+    </section>
+
+    <section class="chapter" id="meditation">
+        <aside class="chapter__rail">
+            <p class="chapter__number">05</p>
+            <h2>Meditation</h2>
+            <p class="chapter__place">My Sketchbook</p>
+            <p class="chapter__studio">Jared Boardman, Ongoing</p>
+            <p>Drawing and watercolor are both thinking tools and discipline. These studies sharpen observation, speed ideation, and support architectural decision-making beyond studio&nbsp;deliverables.</p>
+            <p>The collection combines field sketches, personal studies, and atmospheric color&nbsp;work.</p>
+        </aside>
+        <div class="chapter__stage">
+            <figure class="stage-card stage-card--hero" onclick="openLightbox('assets/meditation-intro.webp', 'Meditation Overview')">
+                <img src="assets/meditation-intro.webp" alt="Meditation overview">
+                <span>Meditation Overview</span>
+            </figure>
+            <figure class="stage-card stage-card--hero" onclick="openLightbox('assets/meditation-sketch.webp', 'Sketch Studies')">
+                <img src="assets/meditation-sketch.webp" alt="Sketch Studies">
+                <span>Sketch Studies</span>
+            </figure>
+            <figure class="stage-card stage-card--hero" onclick="openLightbox('assets/meditation-watercolor-1.webp', 'Watercolor Studies I')">
+                <img src="assets/meditation-watercolor-1.webp" alt="Watercolor Studies I">
+                <span>Watercolor Studies I</span>
+            </figure>
+            <figure class="stage-card stage-card--hero" onclick="openLightbox('assets/meditation-watercolor-2.webp', 'Watercolor Studies II')">
+                <img src="assets/meditation-watercolor-2.webp" alt="Watercolor Studies II">
+                <span>Watercolor Studies II</span>
+            </figure>
+        </div>
+    </section>
+
+    <footer>
+        <p>Jared Boardman / Architecture Portfolio</p>
+    </footer>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <button class="lightbox__close" onclick="closeLightbox(event)">&times;</button>
+        <img src="" alt="" id="lightbox-img">
+        <p class="lightbox__caption" id="lightbox-caption"></p>
+    </div>
+
+    <script>
+        function openLightbox(src, caption) {
+            event.stopPropagation();
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(event) {
+            if (event.target.classList.contains('lightbox') || event.target.classList.contains('lightbox__close')) {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    </script>
+</body>
+</html>
